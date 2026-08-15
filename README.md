@@ -1,32 +1,42 @@
-# React + TypeScript + Vite
+# Vendor Management
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A vendor management application built with React, TypeScript, and Vite. It provides tools for tracking vendors, managing approvals, and monitoring performance, all backed by mocked API data (via MSW) so the app runs fully client-side with no external backend.
 
-Currently, two official plugins are available:
+**Live preview:** https://vendor-management-3x387rkak-nikzdev-8511s-projects.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Dashboard** — high-level overview of vendor activity
+- **Vendor Directory** — browse and search vendors
+- **Vendor Details** — view individual vendor information
+- **Vendor Form** — add and edit vendor records
+- **Vendor Performance** — track vendor performance metrics
+- **Approval Workflow** — manage vendor approval requests
+- **Notifications** — in-app notifications
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the Oxlint configuration
+- [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vite.dev/) for tooling and dev server
+- [React Router](https://reactrouter.com/) for routing
+- [TanStack Query](https://tanstack.com/query) and [TanStack Table](https://tanstack.com/table) for data fetching and tables
+- [React Hook Form](https://react-hook-form.com/) + [Zod](https://zod.dev/) for form handling and validation
+- [Zustand](https://zustand-demo.pmnd.rs/) for client state
+- [Tailwind CSS](https://tailwindcss.com/) for styling
+- [Recharts](https://recharts.org/) for charts
+- [MSW](https://mswjs.io/) for mocking the API layer
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Getting Started
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Other scripts:
+
+```bash
+npm run build    # type-check and build for production
+npm run lint      # run Oxlint
+npm run preview   # preview the production build locally
+```
